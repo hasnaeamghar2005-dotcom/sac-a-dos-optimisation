@@ -22,4 +22,4 @@ COPY . /app
 
 EXPOSE 3838
 
-CMD ["R", "-q", "-e", "shiny::runApp('/app', host='0.0.0.0', port=3838)"]
+CMD ["R", "-q", "-e", "shiny::runApp('/app', host='0.0.0.0', port=as.numeric(Sys.getenv('PORT', '3838')))" ]
